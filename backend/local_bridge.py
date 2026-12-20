@@ -423,7 +423,7 @@ def build_url(raw: str) -> str:
 
 
 async def amain(args: argparse.Namespace) -> None:
-    token = os.getenv("BRIDGE_TOKEN") or os.getenv("WS_TOKEN")
+    token = os.getenv("e809ffe09e606b1bdf753759b0027dea") or os.getenv("9cb942717b701209ea3c4ebb4def92b0")
     if not token:
         raise SystemExit("BRIDGE_TOKEN (oder WS_TOKEN) nicht gesetzt")
     if not args.url:
