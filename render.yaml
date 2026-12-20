@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: home-core-v2
+    runtime: python
+    region: frankfurt
+    plan: free            # Für das Wand-Dashboard besser "starter": Free-Instanzen schlafen bei Inaktivität ein
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.server:app --host 0.0.0.0 --port $PORT --no-access-log --ws-ping-interval 20 --ws-ping-timeout 20
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: WS_TOKEN          # Dashboards
+        sync: false
+      - key: BRIDGE_TOKEN      # lokale Bridge – anderer Wert als WS_TOKEN!
+        sync: false
+      - key: ALLOWED_ORIGINS   # z. B. https://home-core-v2.onrender.com
+        sync: false
+      - key: DEFAULT_ROOM      # optional, Raum des Wand-Panels
+        sync: false
+      - key: LLM_API_KEY       # optional, nur für hybrid-Fallback
+        sync: false
+      - key: LLM_MODEL         # optional, Gemini-Modellname
+        sync: false
